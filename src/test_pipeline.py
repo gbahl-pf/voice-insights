@@ -25,7 +25,7 @@ def test_connections():
 
     print("\n🔍 Testing Whisper Setup...")
     try:
-        whisper_utils = WhisperUtils(model_name="large")  # Using base model for quick test
+        whisper_utils = WhisperUtils(model_name="large")  
         print("✅ Whisper model loaded successfully!")
         print(f"Model device: {whisper_utils.model.device}")
     except Exception as e:
@@ -35,7 +35,7 @@ def verify_outputs():
     """Verify existing language detection and transcription outputs."""
     print("\n🔍 Starting verification...")
     s3_utils = S3Utils(bucket=S3_BUCKET)
-    whisper_utils = WhisperUtils(model_name="large")  # Using base model for quick check
+    whisper_utils = WhisperUtils(model_name="large")  
     
     # Check English files
     english_files = s3_utils.list_s3_objects(ENGLISH_PREFIX, ".mp3")

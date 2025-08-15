@@ -89,6 +89,8 @@ class TranscriptAnalyzer:
 
 1) property_available — Is the property mentioned as available for sale or rent? (true/false)
 2) next_steps — The explicit next actions discussed during the call, focusing on meetings, property viewings, follow-ups such as Whatsapp, document requests, or other agreed actions. Use short, clear sentences. Do not guess; only include what is clearly stated.
+3) home seeker sentiment - Is the home seeker positive, negative, or neutral about the property? (positive/negative/neutral)
+4) agent behavior - How does the agent behave during the call? (friendly/neutral/unfriendly)
 
 If no next steps are mentioned, return "None".
 
@@ -98,6 +100,8 @@ Transcript:
 Provide your response in JSON format with two fields:
 - property_available (boolean)
 - next_steps (string)
+- home_seeker_sentiment (string)
+- agent_behavior (string)
 """
         try:
             response_text = self.invoke_llm(prompt)
